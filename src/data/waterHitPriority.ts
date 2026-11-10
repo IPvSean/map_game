@@ -58,3 +58,24 @@ export const AFRICA_FEATURE_HIT_PRIORITY = [
   'nile-river',
   'sahara-desert',
 ]
+
+export const NORTH_AMERICA_WATER_HIT_PRIORITY = [
+  'great-lakes',
+  'gulf-of-mexico',
+  'caribbean-sea',
+  'bering-sea',
+  'gulf-of-alaska',
+  'hudson-bay',
+  'labrador-sea',
+  'arctic-ocean',
+]
+
+export const NORTH_AMERICA_OPEN_OCEAN_HIT_PRIORITY = [
+  'pacific-ocean',
+  'atlantic-ocean',
+]
+
+export const NORTH_AMERICA_FEATURE_HIT_PRIORITY = [
+  'panama-canal',
+  'lesser-antilles',
+]

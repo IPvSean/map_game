@@ -1,6 +1,7 @@
 import { africaLevel } from './africaLevel'
 import { asiaLevel } from './asiaLevel'
 import { europeLevel } from './europeLevel'
+import { northAmericaLevel } from './northAmericaLevel'
 import type { LevelId, MapLevelDefinition } from './types'
 import { worldLevel } from './worldLevel'
 
@@ -11,6 +12,7 @@ const levels: Record<LevelId, MapLevelDefinition> = {
   europe: europeLevel,
   asia: asiaLevel,
   africa: africaLevel,
+  'north-america': northAmericaLevel,
 }
 
 export function getMapLevel(id: LevelId): MapLevelDefinition {
@@ -22,4 +24,5 @@ export const levelList: MapLevelDefinition[] = [
   europeLevel,
   asiaLevel,
   africaLevel,
+  northAmericaLevel,
 ]

@@ -25,6 +25,9 @@ const WATER_HOVER_STROKE = '#0288d1'
 const WATER_HINT_FILL = '#4fc3f7'
 const WATER_HINT_STROKE = '#0277bd'
 
+/** Inland waters covered by country fills — redrawn above land so they stay visible. */
+const INLAND_WATER_REGION_IDS = new Set(['great-lakes'])
+
 export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
   {
     level,
@@ -50,7 +53,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
         ? [20, 40, 60, 80, 100, 120, 140, 160]
         : level.id === 'africa'
           ? [-20, -10, 0, 10, 20, 30, 40, 50]
-          : [-120, -60, 0, 60, 120]
+          : level.id === 'north-america'
+            ? [-160, -140, -120, -100, -80, -60, -40]
+            : [-120, -60, 0, 60, 120]
   const latLines =
     level.id === 'europe'
       ? [35, 45, 55, 65]
@@ -58,7 +63,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
         ? [0, 20, 40, 60]
         : level.id === 'africa'
           ? [-30, -15, 0, 15, 30]
-          : [-30, 0, 30, 60]
+          : level.id === 'north-america'
+            ? [10, 30, 50, 70]
+            : [-30, 0, 30, 60]
   const latSpan =
     level.id === 'europe'
       ? { min: 30, max: 72 }
@@ -66,7 +73,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
         ? { min: -10, max: 75 }
         : level.id === 'africa'
           ? { min: -38, max: 40 }
-          : { min: -60, max: 75 }
+          : level.id === 'north-america'
+            ? { min: 5, max: 75 }
+            : { min: -60, max: 75 }
   const lonSpan =
     level.id === 'europe'
       ? { min: -25, max: 55 }
@@ -74,7 +83,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
         ? { min: 20, max: 170 }
         : level.id === 'africa'
           ? { min: -25, max: 55 }
-          : { min: -180, max: 180 }
+          : level.id === 'north-america'
+            ? { min: -170, max: -30 }
+            : { min: -180, max: 180 }
 
   const geoToSvg = level.geoToSvg
   const arcticBandMaxSvgY = level.arcticBandMaxSvgY
@@ -339,6 +350,20 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
             />
           )
         })}
+      </g>
+
+      <g className="inland-water" pointerEvents="none" aria-hidden="true">
+        {waterPaths
+          .filter(({ id }) => INLAND_WATER_REGION_IDS.has(id))
+          .map(({ id, d }) => (
+            <path
+              key={`inland-${id}`}
+              d={d}
+              fill="#7ec8e8"
+              stroke="#4a90d9"
+              strokeWidth={0.8}
+            />
+          ))}
       </g>
 
       <g className="map-features">
