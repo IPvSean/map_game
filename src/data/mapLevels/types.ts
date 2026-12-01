@@ -4,7 +4,13 @@ import type { LandCircleZone, MapFeaturePath } from '../mapFeatures'
 import type { Region } from '../regions'
 import type { WaterCircleZone } from '../waterCircleZones'
 
-export type LevelId = 'world' | 'europe' | 'asia' | 'africa' | 'north-america'
+export type LevelId =
+  | 'world'
+  | 'europe'
+  | 'asia'
+  | 'africa'
+  | 'north-america'
+  | 'south-america'
 
 export interface MapLevelDefinition {
   id: LevelId

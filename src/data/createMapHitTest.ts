@@ -42,7 +42,7 @@ function featureHitAtPoint(
     }
     if (!path) continue
     const kind = path.getAttribute('data-feature-kind')
-    if (kind === 'river') {
+    if (kind === 'river' || kind === 'mountains') {
       if (path.isPointInStroke(pt)) return getRegionById(regionId)
     } else if (path.isPointInFill(pt)) {
       return getRegionById(regionId)

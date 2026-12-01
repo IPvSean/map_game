@@ -1,4 +1,4 @@
-export type MapFeatureKind = 'desert' | 'river' | 'land'
+export type MapFeatureKind = 'desert' | 'river' | 'land' | 'mountains'
 
 export interface MapFeaturePath {
   regionId: string

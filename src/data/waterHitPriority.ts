@@ -79,3 +79,26 @@ export const NORTH_AMERICA_FEATURE_HIT_PRIORITY = [
   'panama-canal',
   'lesser-antilles',
 ]
+
+export const SOUTH_AMERICA_WATER_HIT_PRIORITY = [
+  'strait-of-magellan',
+  'lake-titicaca',
+  'caribbean-sea',
+  'southern-ocean',
+]
+
+export const SOUTH_AMERICA_OPEN_OCEAN_HIT_PRIORITY = [
+  'pacific-ocean',
+  'atlantic-ocean',
+]
+
+export const SOUTH_AMERICA_FEATURE_HIT_PRIORITY = [
+  'panama-canal',
+  'cape-horn',
+  'galapagos-islands',
+  'tierra-del-fuego',
+  'the-guianas',
+  'amazon-river',
+  'andes-mountains',
+  'atacama-desert',
+]

@@ -26,7 +26,7 @@ const WATER_HINT_FILL = '#4fc3f7'
 const WATER_HINT_STROKE = '#0277bd'
 
 /** Inland waters covered by country fills — redrawn above land so they stay visible. */
-const INLAND_WATER_REGION_IDS = new Set(['great-lakes'])
+const INLAND_WATER_REGION_IDS = new Set(['great-lakes', 'lake-titicaca'])
 
 export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
   {
@@ -55,7 +55,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
           ? [-20, -10, 0, 10, 20, 30, 40, 50]
           : level.id === 'north-america'
             ? [-160, -140, -120, -100, -80, -60, -40]
-            : [-120, -60, 0, 60, 120]
+            : level.id === 'south-america'
+              ? [-90, -80, -70, -60, -50, -40]
+              : [-120, -60, 0, 60, 120]
   const latLines =
     level.id === 'europe'
       ? [35, 45, 55, 65]
@@ -65,7 +67,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
           ? [-30, -15, 0, 15, 30]
           : level.id === 'north-america'
             ? [10, 30, 50, 70]
-            : [-30, 0, 30, 60]
+            : level.id === 'south-america'
+              ? [-50, -30, -10, 10]
+              : [-30, 0, 30, 60]
   const latSpan =
     level.id === 'europe'
       ? { min: 30, max: 72 }
@@ -75,7 +79,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
           ? { min: -38, max: 40 }
           : level.id === 'north-america'
             ? { min: 5, max: 75 }
-            : { min: -60, max: 75 }
+            : level.id === 'south-america'
+              ? { min: -58, max: 15 }
+              : { min: -60, max: 75 }
   const lonSpan =
     level.id === 'europe'
       ? { min: -25, max: 55 }
@@ -85,7 +91,9 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
           ? { min: -25, max: 55 }
           : level.id === 'north-america'
             ? { min: -170, max: -30 }
-            : { min: -180, max: 180 }
+            : level.id === 'south-america'
+              ? { min: -95, max: -30 }
+              : { min: -180, max: 180 }
 
   const geoToSvg = level.geoToSvg
   const arcticBandMaxSvgY = level.arcticBandMaxSvgY
@@ -423,6 +431,49 @@ export const QuizMap = forwardRef<SVGSVGElement, QuizMapProps>(function QuizMap(
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   opacity={1}
+                  pointerEvents="none"
+                />
+              </g>
+            )
+          }
+          if (kind === 'mountains') {
+            const hitWidth = strokeWidth ?? 14
+            return (
+              <g
+                key={regionId}
+                className={hoveredRegionId === regionId ? 'drop-zone-pulse' : undefined}
+              >
+                <path
+                  data-region={regionId}
+                  data-feature="true"
+                  data-feature-kind={kind}
+                  d={d}
+                  fill="none"
+                  stroke="transparent"
+                  strokeWidth={hitWidth}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {active && (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#e65100"
+                    strokeWidth={11}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity={0.85}
+                    pointerEvents="none"
+                  />
+                )}
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={active ? '#5d4037' : '#6d4c41'}
+                  strokeWidth={active ? 4 : 2.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity={active ? 1 : 0.75}
                   pointerEvents="none"
                 />
               </g>
